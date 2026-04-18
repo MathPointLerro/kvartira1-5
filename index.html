@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Задания 1–5 КВАРТИРЫ</title>
+<style>
+  :root{
+    --bg1:#fff6fb;
+    --bg2:#ffe8f2;
+    --card:#ffffff;
+    --line:#f2c6d9;
+    --pink:#d85b97;
+    --pink2:#f193bd;
+    --text:#5b3550;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    color:var(--text);
+    background:linear-gradient(180deg,var(--bg1),var(--bg2));
+  }
+  .wrap{
+    max-width:1500px;
+    margin:18px auto;
+    padding:0 14px 28px;
+    display:grid;
+    grid-template-columns: 1.08fr 0.92fr;
+    gap:18px;
+    align-items:start;
+  }
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:22px;
+    box-shadow:0 8px 22px rgba(216,91,151,.12);
+  }
+  .left{padding:18px}
+  .right{
+    position:sticky;
+    top:10px;
+    padding:16px;
+  }
+  .channel{
+    display:inline-block;
+    text-decoration:none;
+    font-weight:700;
+    color:var(--pink);
+    background:#fff8fc;
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:12px 16px;
+    margin-bottom:12px;
+  }
+  h1{
+    margin:0 0 14px;
+    color:var(--pink);
+    font-size:40px;
+  }
+  .top-actions{
+    display:flex;
+    justify-content:flex-end;
+    margin-bottom:12px;
+  }
+  .task{
+    border:1px solid #f7d7e5;
+    border-radius:18px;
+    padding:16px;
+    background:#fff;
+    margin-bottom:16px;
+  }
+  .task-title{
+    font-size:32px;
+    font-weight:700;
+    color:var(--pink);
+    margin:0 0 12px;
+  }
+  .task-text{
+    font-size:22px;
+    line-height:1.75;
+    margin:0 0 14px;
+  }
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin:8px 0 14px;
+    font-size:18px;
+  }
+  td, th{
+    border:1px solid #8f8a8d;
+    padding:10px 12px;
+    text-align:left;
+    vertical-align:middle;
+    font-weight:400;
+  }
+  .washer-table td, .washer-table th{
+    text-align:center;
+    padding:5px 6px;
+    font-size:14px;
+    line-height:1.35;
+  }
+  .draft{
+    border:1px solid #efc9db;
+    border-radius:16px;
+    overflow:hidden;
+    background:linear-gradient(180deg,#fff,#fff7fb);
+  }
+  .draft-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    padding:10px 12px;
+    border-bottom:1px solid #f5d7e5;
+    flex-wrap:wrap;
+  }
+  .draft-title{
+    font-weight:700;
+    color:var(--pink);
+    font-size:15px;
+  }
+  .btn-row{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+  }
+  .btn{
+    border:none;
+    border-radius:12px;
+    padding:10px 14px;
+    font-size:15px;
+    font-weight:700;
+    cursor:pointer;
+  }
+  .btn-main{
+    color:#fff;
+    background:linear-gradient(135deg,var(--pink),var(--pink2));
+  }
+  .btn-light{
+    background:#fff;
+    color:var(--pink);
+    border:1px solid var(--line);
+  }
+  .mini-canvas{
+    display:block;
+    width:100%;
+    height:180px;
+    background:#fff;
+    touch-action:none;
+    cursor:crosshair;
+  }
+  .plan-controls{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:12px;
+  }
+  .plan-wrap{
+    position:relative;
+    border-radius:20px;
+    overflow:hidden;
+    border:1px solid var(--line);
+    background:#fff;
+  }
+  .plan-img{
+    display:block;
+    width:100%;
+    height:auto;
+  }
+  .plan-canvas{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    touch-action:none;
+    cursor:crosshair;
+    pointer-events:auto;
+    z-index:2;
+  }
+  @media (max-width:1100px){
+    .wrap{grid-template-columns:1fr}
+    .right{position:static}
+    h1{font-size:32px}
+    .task-title{font-size:28px}
+    .task-text{font-size:20px}
+  }
+
+.plan-description{
+  font-size:16px;
+  line-height:1.6;
+  background:#fff8fc;
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:14px 16px;
+  margin-bottom:12px;
+}
+.plan-description p{
+  margin:0 0 8px;
+}
+.plan-description p:last-child{
+  margin-bottom:0;
+}
+
+  .plan-toolbar{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:12px;
+  }
+  .plan-description{
+    order:2;
+  }
+  .plan-wrap{
+    order:1;
+  }
+  .plan-modal{
+    position:fixed;
+    inset:0;
+    background:rgba(91,53,80,.58);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:22px;
+    z-index:9999;
+  }
+  .plan-modal.active{
+    display:flex;
+  }
+  .plan-modal-card{
+    position:relative;
+    width:min(96vw, 1500px);
+    max-height:92vh;
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:24px;
+    box-shadow:0 16px 40px rgba(91,53,80,.22);
+    padding:18px;
+    overflow:auto;
+  }
+  .plan-modal-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    margin-bottom:12px;
+    flex-wrap:wrap;
+  }
+  .plan-modal-title{
+    font-size:22px;
+    font-weight:700;
+    color:var(--pink);
+  }
+  .plan-close{
+    min-width:44px;
+    min-height:44px;
+    font-size:22px;
+    line-height:1;
+    padding:8px 14px;
+  }
+  .plan-modal .plan-wrap{
+    max-width:1320px;
+    margin:0 auto;
+  }
+  .plan-modal .plan-img{
+    width:100%;
+  }
+
+
+.plan-toolbar .btn.active,
+.btn-row .btn.active{
+  background: linear-gradient(135deg, var(--pink), var(--pink2));
+  color:#fff;
+  border: none;
+}
+
+.help-modal{
+  position:fixed;
+  inset:0;
+  background:rgba(91,53,80,.36);
+  display:none;
+  align-items:flex-start;
+  justify-content:flex-end;
+  padding:24px;
+  z-index:10000;
+}
+.help-modal.active{
+  display:flex;
+}
+.help-card{
+  position:relative;
+  width:min(40vw, 560px);
+  min-width:360px;
+  height:68vh;
+  min-height:420px;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:22px;
+  overflow:hidden;
+  box-shadow:0 18px 44px rgba(91,53,80,.24);
+}
+.help-topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  padding:10px 14px;
+  border-bottom:1px solid #f5d7e5;
+  background:#fff8fc;
+}
+.help-title{
+  color:var(--pink);
+  font-size:18px;
+  font-weight:700;
+}
+.help-close{
+  min-width:42px;
+  min-height:42px;
+  font-size:20px;
+  line-height:1;
+  padding:8px 12px;
+}
+.help-frame{
+  display:block;
+  width:100%;
+  height:calc(100% - 64px);
+  border:none;
+  background:#fff;
+}
+@media (max-width: 1100px){
+  .help-modal{
+    padding:14px;
+    align-items:center;
+    justify-content:center;
+  }
+  .help-card{
+    width:min(92vw, 720px);
+    min-width:0;
+    height:62vh;
+  }
+}
+
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card left">
+      <a class="channel" href="#" onclick="return false;">📌 Telegram-канал</a>
+      <h1>Задания 1–5 КВАРТИРЫ</h1>
+
+      <div class="task">
+        <div class="task-title">Задание 1.1</div>
+        <p class="task-text">
+          Для объектов, указанных в таблице, определите, какими цифрами они обозначены на плане.
+          Заполните таблицу, в бланк перенесите последовательность четырёх цифр без пробелов,
+          запятых и других дополнительных символов.
+        </p>
+        <table>
+          <tr>
+            <td>Объекты</td>
+            <td>кладовая</td>
+            <td>санузел</td>
+            <td>спальня</td>
+            <td>кухня</td>
+          </tr>
+          <tr>
+            <td>Цифры</td>
+            <td></td><td></td><td></td><td></td>
+          </tr>
+        </table>
+        <div class="draft">
+          <div class="draft-head">
+            <div class="draft-title">Черновик к заданию 1.1</div>
+            <div class="btn-row">
+              <button class="btn btn-light tool-btn" data-tool="pen" data-canvas="board11" type="button">✏️ Карандаш</button>
+              <button class="btn btn-light tool-btn" data-tool="eraser" data-canvas="board11" type="button">🩹 Ластик</button>
+              <button class="btn btn-light clear-board" data-canvas="board11" type="button">Очистить</button>
+            </div>
+          </div>
+          <canvas id="board11" class="mini-canvas"></canvas>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-title">Задание 1.2</div>
+        <p class="task-text">
+          Для объектов, указанных в таблице, определите, какими цифрами они обозначены на плане.
+          Заполните таблицу, в бланк перенесите последовательность четырёх цифр без пробелов,
+          запятых и других символов.
+        </p>
+        <table>
+          <tr>
+            <td>Объекты</td>
+            <td>коридор</td>
+            <td>кладовая</td>
+            <td>спальня</td>
+            <td>гостиная</td>
+          </tr>
+          <tr>
+            <td>Цифры</td>
+            <td></td><td></td><td></td><td></td>
+          </tr>
+        </table>
+        <div class="draft">
+          <div class="draft-head">
+            <div class="draft-title">Черновик к заданию 1.2</div>
+            <div class="btn-row">
+              <button class="btn btn-light tool-btn" data-tool="pen" data-canvas="board12" type="button">✏️ Карандаш</button>
+              <button class="btn btn-light tool-btn" data-tool="eraser" data-canvas="board12" type="button">🩹 Ластик</button>
+              <button class="btn btn-light clear-board" data-canvas="board12" type="button">Очистить</button>
+            </div>
+          </div>
+          <canvas id="board12" class="mini-canvas"></canvas>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-title">Задание 1.3</div>
+        <p class="task-text">
+          Для объектов, указанных в таблице, определите, какими цифрами они обозначены на плане.
+          Заполните таблицу, в бланк перенесите последовательность четырёх цифр без пробелов,
+          запятых и других символов.
+        </p>
+        <table>
+          <tr>
+            <td>Объекты</td>
+            <td>коридор</td>
+            <td>кладовая</td>
+            <td>спальня</td>
+            <td>санузел</td>
+          </tr>
+          <tr>
+            <td>Цифры</td>
+            <td></td><td></td><td></td><td></td>
+          </tr>
+        </table>
+        <div class="draft">
+          <div class="draft-head">
+            <div class="draft-title">Черновик к заданию 1.3</div>
+            <div class="btn-row">
+              <button class="btn btn-light tool-btn" data-tool="pen" data-canvas="board13" type="button">✏️ Карандаш</button>
+              <button class="btn btn-light tool-btn" data-tool="eraser" data-canvas="board13" type="button">🩹 Ластик</button>
+              <button class="btn btn-light clear-board" data-canvas="board13" type="button">Очистить</button>
+            </div>
+          </div>
+          <canvas id="board13" class="mini-canvas"></canvas>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-title">Задание 2.1</div>
+        <p class="task-text">
+          Паркетная доска размером 20 см на 40 см продаётся в упаковках по 8 штук.
+          Сколько упаковок паркетной доски понадобилось, чтобы выложить пол в коридоре?
+        </p>
+        <div class="draft">
+          <div class="draft-head">
+            <div class="draft-title">Черновик к заданию 2.1</div>
+            <div class="btn-row">
+              <button class="btn btn-light tool-btn" data-tool="pen" data-canvas="board21" type="button">✏️ Карандаш</button>
+              <button class="btn btn-light tool-btn" data-tool="eraser" data-canvas="board21" type="button">🩹 Ластик</button>
+              <button class="btn btn-light clear-board" data-canvas="board21" type="button">Очистить</button>
+            </div>
+          </div>
+          <canvas id="board21" class="mini-canvas"></canvas>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-title">Задание 2.2</div>
+        <p class="task-text">
+          Паркетная доска размером 20 см на 80 см продаётся в упаковках по 14 штук.
+          Сколько упаковок паркетной доски понадобилось, чтобы выложить пол в гостиной?
+        </p>
+        <div class="draft">
+          <div class="draft-head">
+            <div class="draft-title">Черновик к заданию 2.2</div>
+            <div class="btn-row">
+              <button class="btn btn-light tool-btn" data-tool="pen" data-canvas="board22" type="button">✏️ Карандаш</button>
+              <button class="btn btn-light tool-btn" data-tool="eraser" data-canvas="board22" type="button">🩹 Ластик</button>
+              <button class="btn btn-light clear-board" data-canvas="board22" type="button">Очистить</button>
+            </div>
+          </div>
+          <canvas id="board22" class="mini-canvas"></canvas>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-title">Задание 2.3</div>
+        <p class="task-text">
+          Плитка для пола размером 40 см на 40 см продаётся в упаковках по 12 штук.
+          Сколько упаковок плитки понадобилось, чтобы выложить пол на обеих лоджиях?
+        </p>
+        <div class="draft">
+          <div class="draft-head">
+            <div class="draft-title">Черновик к заданию 2.3</div>
+            <div class="btn-row">
+              <button class="btn btn-light tool-btn" data-tool="pen" data-canvas="board23" type="button">✏️ Карандаш</button>
+              <button class="btn btn-light tool-btn" data-tool="eraser" data-canvas="board23" type="button">🩹 Ластик</button>
+              <button class="btn btn-light clear-board" data-canvas="board23" type="button">Очистить</button>
+            </div>
+          </div>
+          <canvas id="board23" class="mini-canvas"></canvas>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-title">Задание 2.4</div>
+        <p class="task-text">
+          Плитка для пола размером 40 см на 40 см продаётся в упаковках по 12 штук.
+          Сколько упаковок плитки понадобилось, чтобы выложить пол на кухне?
+        </p>
+        <div class="draft">
+          <div class="draft-head">
+            <div class="draft-title">Черновик к заданию 2.4</div>
+            <div class="btn-row">
+              <button class="btn btn-light tool-btn" data-tool="pen" data-canvas="board24" type="button">✏️ Карандаш</button>
+              <button class="btn btn-light tool-btn" data-tool="eraser" data-canvas="board24" type="button">🩹 Ластик</button>
+              <button class="btn btn-light clear-board" data-canvas="board24" type="button">Очистить</button>
+            </div>
+          </div>
+          <canvas id="board24" class="mini-canvas"></canvas>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-title">Задание 3.1</div>
+        <p class="task-text">Найдите площадь санузла. Ответ дайте в квадратных метрах.</p>
+        <div class="draft">
+          <div class="draft-head">
+            <div class="draft-title">Черновик к заданию 3.1</div>
+            <div class="btn-row">
+              <button class="btn btn-light tool-btn" data-tool="pen" data-canvas="board31" type="button">✏️ Карандаш</button>
+              <button class="btn btn-light tool-btn" data-tool="eraser" data-canvas="board31" type="button">🩹 Ластик</button>
+              <button class="btn btn-light clear-board" data-canvas="board31" type="button">Очистить</button>
+            </div>
+          </div>
+          <canvas id="board31" class="mini-canvas"></canvas>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-title">Задание 3.2</div>
+        <p class="task-text">Найдите площадь коридора. Ответ дайте в квадратных метрах.</p>
+        <div class="draft">
+          <div class="draft-head">
+            <div class="draft-title">Черновик к заданию 3.2</div>
+            <div class="btn-row">
+              <button class="btn btn-light tool-btn" data-tool="pen" data-canvas="board32" type="button">✏️ Карандаш</button>
+              <button class="btn btn-light tool-btn" data-tool="eraser" data-canvas="board32" type="button">🩹 Ластик</button>
+              <button class="btn btn-light clear-board" data-canvas="board32" type="button">Очистить</button>
+            </div>
+          </div>
+          <canvas id="board32" class="mini-canvas"></canvas>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-title">Задание 3.3</div>
+        <p class="task-text">Найдите площадь кладовой. Ответ дайте в квадратных метрах.</p>
+        <div class="draft">
+          <div class="draft-head">
+            <div class="draft-title">Черновик к заданию 3.3</div>
+            <div class="btn-row">
+              <button class="btn btn-light tool-btn" data-tool="pen" data-canvas="board33" type="button">✏️ Карандаш</button>
+              <button class="btn btn-light tool-btn" data-tool="eraser" data-canvas="board33" type="button">🩹 Ластик</button>
+              <button class="btn btn-light clear-board" data-canvas="board33" type="button">Очистить</button>
+            </div>
+          </div>
+          <canvas id="board33" class="mini-canvas"></canvas>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-title">Задание 3.4</div>
+        <p class="task-text">Найдите площадь спальни. Ответ дайте в квадратных метрах.</p>
+        <div class="draft">
+          <div class="draft-head">
+            <div class="draft-title">Черновик к заданию 3.4</div>
+            <div class="btn-row">
+              <button class="btn btn-light tool-btn" data-tool="pen" data-canvas="board34" type="button">✏️ Карандаш</button>
+              <button class="btn btn-light tool-btn" data-tool="eraser" data-canvas="board34" type="button">🩹 Ластик</button>
+              <button class="btn btn-light clear-board" data-canvas="board34" type="button">Очистить</button>
+            </div>
+          </div>
+          <canvas id="board34" class="mini-canvas"></canvas>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-title">Задание 3.5</div>
+        <p class="task-text">Найдите площадь гостиной. Ответ дайте в квадратных метрах.</p>
+        <div class="draft">
+          <div class="draft-head">
+            <div class="draft-title">Черновик к заданию 3.5</div>
+            <div class="btn-row">
+              <button class="btn btn-light tool-btn" data-tool="pen" data-canvas="board35" type="button">✏️ Карандаш</button>
+              <button class="btn btn-light tool-btn" data-tool="eraser" data-canvas="board35" type="button">🩹 Ластик</button>
+              <button class="btn btn-light clear-board" data-canvas="board35" type="button">Очистить</button>
+            </div>
+          </div>
+          <canvas id="board35" class="mini-canvas"></canvas>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-title">Задание 4.1</div>
+        <p class="task-text">На сколько процентов площадь коридора больше площади кладовой?</p>
+        <div class="draft">
+          <div class="draft-head">
+            <div class="draft-title">Черновик к заданию 4.1</div>
+            <div class="btn-row">
+              <button class="btn btn-light tool-btn" data-tool="pen" data-canvas="board41" type="button">✏️ Карандаш</button>
+              <button class="btn btn-light tool-btn" data-tool="eraser" data-canvas="board41" type="button">🩹 Ластик</button>
+              <button class="btn btn-light clear-board" data-canvas="board41" type="button">Очистить</button>
+            </div>
+          </div>
+          <canvas id="board41" class="mini-canvas"></canvas>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-title">Задание 4.2</div>
+        <p class="task-text">На сколько процентов площадь гостиной больше площади кладовой?</p>
+        <div class="draft">
+          <div class="draft-head">
+            <div class="draft-title">Черновик к заданию 4.2</div>
+            <div class="btn-row">
+              <button class="btn btn-light tool-btn" data-tool="pen" data-canvas="board42" type="button">✏️ Карандаш</button>
+              <button class="btn btn-light tool-btn" data-tool="eraser" data-canvas="board42" type="button">🩹 Ластик</button>
+              <button class="btn btn-light clear-board" data-canvas="board42" type="button">Очистить</button>
+            </div>
+          </div>
+          <canvas id="board42" class="mini-canvas"></canvas>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-title">Задание 4.3</div>
+        <p class="task-text">На сколько процентов площадь кухни больше площади кладовой?</p>
+        <div class="draft">
+          <div class="draft-head">
+            <div class="draft-title">Черновик к заданию 4.3</div>
+            <div class="btn-row">
+              <button class="btn btn-light tool-btn" data-tool="pen" data-canvas="board43" type="button">✏️ Карандаш</button>
+              <button class="btn btn-light tool-btn" data-tool="eraser" data-canvas="board43" type="button">🩹 Ластик</button>
+              <button class="btn btn-light clear-board" data-canvas="board43" type="button">Очистить</button>
+            </div>
+          </div>
+          <canvas id="board43" class="mini-canvas"></canvas>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-title">Задание 4.4</div>
+        <p class="task-text">На сколько процентов площадь спальни больше площади лоджии, примыкающей к спальне?</p>
+        <div class="draft">
+          <div class="draft-head">
+            <div class="draft-title">Черновик к заданию 4.4</div>
+            <div class="btn-row">
+              <button class="btn btn-light tool-btn" data-tool="pen" data-canvas="board44" type="button">✏️ Карандаш</button>
+              <button class="btn btn-light tool-btn" data-tool="eraser" data-canvas="board44" type="button">🩹 Ластик</button>
+              <button class="btn btn-light clear-board" data-canvas="board44" type="button">Очистить</button>
+            </div>
+          </div>
+          <canvas id="board44" class="mini-canvas"></canvas>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-title">Задание 5.1</div>
+        <p class="task-text">
+          В квартире планируется установить стиральную машину. Характеристики стиральных машин,
+          условия подключения и доставки приведены в таблице. Планируется купить стиральную машину
+          с вертикальной загрузкой, не превосходящую 85 см по высоте.
+        </p>
+        <table class="washer-table">
+          <tr>
+            <th>Модель</th>
+            <th>Вместимость барабана (кг)</th>
+            <th>Тип загрузки</th>
+            <th>Стоимость (руб.)</th>
+            <th>Стоимость подключения (руб.)</th>
+            <th>Стоимость доставки (% от стоимости машины)</th>
+            <th>Габариты (высота × ширина × глубина, см)</th>
+          </tr>
+          <tr><td>А</td><td>7</td><td>верт.</td><td>28 000</td><td>1700</td><td>бесплатно</td><td>85 × 60 × 45</td></tr>
+          <tr><td>Б</td><td>5</td><td>фронт.</td><td>24 000</td><td>4500</td><td>10</td><td>85 × 60 × 40</td></tr>
+          <tr><td>В</td><td>5</td><td>фронт.</td><td>25 000</td><td>5000</td><td>10</td><td>85 × 60 × 40</td></tr>
+          <tr><td>Г</td><td>6,5</td><td>фронт.</td><td>24 000</td><td>4500</td><td>10</td><td>85 × 60 × 44</td></tr>
+          <tr><td>Д</td><td>6</td><td>фронт.</td><td>28 000</td><td>1700</td><td>бесплатно</td><td>85 × 60 × 45</td></tr>
+          <tr><td>Е</td><td>6</td><td>верт.</td><td>27 600</td><td>2300</td><td>бесплатно</td><td>89 × 60 × 40</td></tr>
+          <tr><td>Ж</td><td>6</td><td>верт.</td><td>27 585</td><td>1900</td><td>10</td><td>89 × 60 × 40</td></tr>
+          <tr><td>З</td><td>6</td><td>фронт.</td><td>20 000</td><td>6300</td><td>15</td><td>85 × 60 × 42</td></tr>
+          <tr><td>И</td><td>5</td><td>фронт.</td><td>27 000</td><td>1800</td><td>бесплатно</td><td>85 × 60 × 40</td></tr>
+          <tr><td>К</td><td>5</td><td>верт.</td><td>27 000</td><td>1800</td><td>бесплатно</td><td>85 × 60 × 40</td></tr>
+        </table>
+        <p class="task-text">Сколько рублей будет стоить наиболее дешёвый подходящий вариант вместе с подключением и доставкой?</p>
+        <div class="draft">
+          <div class="draft-head">
+            <div class="draft-title">Черновик к заданию 5.1</div>
+            <div class="btn-row">
+              <button class="btn btn-light tool-btn" data-tool="pen" data-canvas="board51" type="button">✏️ Карандаш</button>
+              <button class="btn btn-light tool-btn" data-tool="eraser" data-canvas="board51" type="button">🩹 Ластик</button>
+              <button class="btn btn-light clear-board" data-canvas="board51" type="button">Очистить</button>
+            </div>
+          </div>
+          <canvas id="board51" class="mini-canvas"></canvas>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-title">Задание 5.2</div>
+        <p class="task-text">
+          В квартире планируется установить стиральную машину. Характеристики стиральных машин,
+          условия подключения и доставки приведены в таблице. Планируется купить стиральную машину
+          с вертикальной загрузкой вместимостью не менее 6 кг.
+        </p>
+        <table class="washer-table">
+          <tr>
+            <th>Модель</th>
+            <th>Вместимость барабана (кг)</th>
+            <th>Тип загрузки</th>
+            <th>Стоимость (руб.)</th>
+            <th>Стоимость подключения (руб.)</th>
+            <th>Стоимость доставки (% от стоимости машины)</th>
+            <th>Габариты (высота × ширина × глубина, см)</th>
+          </tr>
+          <tr><td>А</td><td>7</td><td>верт.</td><td>28 000</td><td>1700</td><td>бесплатно</td><td>85 × 60 × 45</td></tr>
+          <tr><td>Б</td><td>5</td><td>фронт.</td><td>24 000</td><td>4500</td><td>10</td><td>85 × 60 × 40</td></tr>
+          <tr><td>В</td><td>5</td><td>фронт.</td><td>25 000</td><td>5000</td><td>10</td><td>85 × 60 × 40</td></tr>
+          <tr><td>Г</td><td>6,5</td><td>фронт.</td><td>24 000</td><td>4500</td><td>10</td><td>85 × 60 × 44</td></tr>
+          <tr><td>Д</td><td>6</td><td>фронт.</td><td>28 000</td><td>1700</td><td>бесплатно</td><td>85 × 60 × 45</td></tr>
+          <tr><td>Е</td><td>6</td><td>верт.</td><td>27 600</td><td>2300</td><td>бесплатно</td><td>89 × 60 × 40</td></tr>
+          <tr><td>Ж</td><td>6</td><td>верт.</td><td>27 585</td><td>1900</td><td>10</td><td>89 × 60 × 40</td></tr>
+          <tr><td>З</td><td>6</td><td>фронт.</td><td>20 000</td><td>6300</td><td>15</td><td>85 × 60 × 42</td></tr>
+          <tr><td>И</td><td>5</td><td>фронт.</td><td>27 000</td><td>1800</td><td>бесплатно</td><td>85 × 60 × 40</td></tr>
+          <tr><td>К</td><td>5</td><td>верт.</td><td>27 000</td><td>1800</td><td>бесплатно</td><td>85 × 60 × 40</td></tr>
+        </table>
+        <p class="task-text">Сколько рублей будет стоить наиболее дешёвый подходящий вариант вместе с подключением и доставкой?</p>
+        <div class="draft">
+          <div class="draft-head">
+            <div class="draft-title">Черновик к заданию 5.2</div>
+            <div class="btn-row">
+              <button class="btn btn-light tool-btn" data-tool="pen" data-canvas="board52" type="button">✏️ Карандаш</button>
+              <button class="btn btn-light tool-btn" data-tool="eraser" data-canvas="board52" type="button">🩹 Ластик</button>
+              <button class="btn btn-light clear-board" data-canvas="board52" type="button">Очистить</button>
+            </div>
+          </div>
+          <canvas id="board52" class="mini-canvas"></canvas>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-title">Задание 5.3</div>
+        <p class="task-text">
+          В квартире планируется установить стиральную машину. Характеристики стиральных машин,
+          условия подключения и доставки приведены в таблице. Планируется купить стиральную машину
+          с фронтальной загрузкой вместимостью не менее 6 кг.
+        </p>
+        <table class="washer-table">
+          <tr>
+            <th>Модель</th>
+            <th>Вместимость барабана (кг)</th>
+            <th>Тип загрузки</th>
+            <th>Стоимость (руб.)</th>
+            <th>Стоимость подключения (руб.)</th>
+            <th>Стоимость доставки (% от стоимости машины)</th>
+            <th>Габариты (высота × ширина × глубина, см)</th>
+          </tr>
+          <tr><td>А</td><td>7</td><td>верт.</td><td>28 000</td><td>1700</td><td>бесплатно</td><td>85 × 60 × 45</td></tr>
+          <tr><td>Б</td><td>5</td><td>фронт.</td><td>24 000</td><td>4500</td><td>10</td><td>85 × 60 × 40</td></tr>
+          <tr><td>В</td><td>5</td><td>фронт.</td><td>25 000</td><td>5000</td><td>10</td><td>85 × 60 × 40</td></tr>
+          <tr><td>Г</td><td>6,5</td><td>фронт.</td><td>24 000</td><td>4500</td><td>10</td><td>85 × 60 × 44</td></tr>
+          <tr><td>Д</td><td>6</td><td>фронт.</td><td>28 000</td><td>1700</td><td>бесплатно</td><td>85 × 60 × 45</td></tr>
+          <tr><td>Е</td><td>6</td><td>верт.</td><td>27 600</td><td>2300</td><td>бесплатно</td><td>89 × 60 × 40</td></tr>
+          <tr><td>Ж</td><td>6</td><td>верт.</td><td>27 585</td><td>1900</td><td>10</td><td>89 × 60 × 40</td></tr>
+          <tr><td>З</td><td>6</td><td>фронт.</td><td>20 000</td><td>6300</td><td>15</td><td>85 × 60 × 42</td></tr>
+          <tr><td>И</td><td>5</td><td>фронт.</td><td>27 000</td><td>1800</td><td>бесплатно</td><td>85 × 60 × 40</td></tr>
+          <tr><td>К</td><td>5</td><td>верт.</td><td>27 000</td><td>1800</td><td>бесплатно</td><td>85 × 60 × 40</td></tr>
+        </table>
+        <p class="task-text">Сколько рублей будет стоить наиболее дешёвый подходящий вариант вместе с подключением и доставкой?</p>
+        <div class="draft">
+          <div class="draft-head">
+            <div class="draft-title">Черновик к заданию 5.3</div>
+            <div class="btn-row">
+              <button class="btn btn-light tool-btn" data-tool="pen" data-canvas="board53" type="button">✏️ Карандаш</button>
+              <button class="btn btn-light tool-btn" data-tool="eraser" data-canvas="board53" type="button">🩹 Ластик</button>
+              <button class="btn btn-light clear-board" data-canvas="board53" type="button">Очистить</button>
+            </div>
+          </div>
+          <canvas id="board53" class="mini-canvas"></canvas>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-title">Задание 5.4</div>
+        <p class="task-text">
+          В квартире планируется установить стиральную машину. Характеристики стиральных машин,
+          условия подключения и доставки приведены в таблице. Планируется купить стиральную машину
+          с фронтальной загрузкой, по глубине не превосходящую 42 см.
+        </p>
+        <table class="washer-table">
+          <tr>
+            <th>Модель</th>
+            <th>Вместимость барабана (кг)</th>
+            <th>Тип загрузки</th>
+            <th>Стоимость (руб.)</th>
+            <th>Стоимость подключения (руб.)</th>
+            <th>Стоимость доставки (% от стоимости машины)</th>
+            <th>Габариты (высота × ширина × глубина, см)</th>
+          </tr>
+          <tr><td>А</td><td>7</td><td>верт.</td><td>28 000</td><td>1700</td><td>бесплатно</td><td>85 × 60 × 45</td></tr>
+          <tr><td>Б</td><td>5</td><td>фронт.</td><td>24 000</td><td>4500</td><td>10</td><td>85 × 60 × 40</td></tr>
+          <tr><td>В</td><td>5</td><td>фронт.</td><td>25 000</td><td>5000</td><td>10</td><td>85 × 60 × 40</td></tr>
+          <tr><td>Г</td><td>6,5</td><td>фронт.</td><td>24 000</td><td>4500</td><td>10</td><td>85 × 60 × 44</td></tr>
+          <tr><td>Д</td><td>6</td><td>фронт.</td><td>28 000</td><td>1700</td><td>бесплатно</td><td>85 × 60 × 45</td></tr>
+          <tr><td>Е</td><td>6</td><td>верт.</td><td>27 600</td><td>2300</td><td>бесплатно</td><td>89 × 60 × 40</td></tr>
+          <tr><td>Ж</td><td>6</td><td>верт.</td><td>27 585</td><td>1900</td><td>10</td><td>89 × 60 × 40</td></tr>
+          <tr><td>З</td><td>6</td><td>фронт.</td><td>20 000</td><td>6300</td><td>15</td><td>85 × 60 × 42</td></tr>
+          <tr><td>И</td><td>5</td><td>фронт.</td><td>27 000</td><td>1800</td><td>бесплатно</td><td>85 × 60 × 40</td></tr>
+          <tr><td>К</td><td>5</td><td>верт.</td><td>27 000</td><td>1800</td><td>10</td><td>85 × 60 × 40</td></tr>
+        </table>
+        <p class="task-text">Сколько рублей будет стоить наиболее дешёвый подходящий вариант вместе с подключением и доставкой?</p>
+        <div class="draft">
+          <div class="draft-head">
+            <div class="draft-title">Черновик к заданию 5.4</div>
+            <div class="btn-row">
+              <button class="btn btn-light tool-btn" data-tool="pen" data-canvas="board54" type="button">✏️ Карандаш</button>
+              <button class="btn btn-light tool-btn" data-tool="eraser" data-canvas="board54" type="button">🩹 Ластик</button>
+              <button class="btn btn-light clear-board" data-canvas="board54" type="button">Очистить</button>
+            </div>
+          </div>
+          <canvas id="board54" class="mini-canvas"></canvas>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="card right">
+      <div class="top-actions">
+        <button class="btn btn-main" id="fullscreenBtn" type="button">⛶ Развернуть на весь экран</button>
+        
+<button class="btn btn-main" onclick="downloadPDF()">💾 Скачать PDF</button>
+
+      </div>
+
+      
+      <div class="plan-toolbar">
+        <button class="btn btn-light plan-tool" data-tool="pen" type="button">✏️ Карандаш</button>
+        <button class="btn btn-light plan-tool" data-tool="eraser" type="button">🩹 Ластик</button>
+        <button class="btn btn-light" id="openPlanModal" type="button">🔍 Лупа</button>
+        <button class="btn btn-light" id="openHelpModal" type="button">📘 Справка</button>
+        <button class="btn btn-light" id="clearPlan" type="button">Очистить</button>
+      </div>
+
+      <div class="plan-wrap" id="mainPlanWrap">
+        <img id="planImage" class="plan-img" src="IMG_7560.jpeg" alt="План квартиры">
+        <canvas id="planBoard" class="plan-canvas"></canvas>
+      </div>
+
+      <div class="plan-description">
+  <p>
+    На рисунке изображён план двухкомнатной квартиры в многоэтажном жилом доме.
+    Сторона одной клетки на плане соответствует 0,4 м, а условные обозначения двери и окна приведены в правой части рисунка.
+  </p>
+  <p>
+    Вход в квартиру находится в коридоре. Слева от входа в квартиру находится санузел,
+    а в противоположном конце коридора — дверь в кладовую. Рядом с кладовой находится спальня,
+    из которой можно пройти на одну из застеклённых лоджий.
+  </p>
+  <p>
+    Самое большое по площади помещение — гостиная, откуда можно попасть в коридор и на кухню.
+    Из кухни также можно попасть на застеклённую лоджию.
+  </p>
+</div>
+</div>
+  </div>
+
+
+
+
+
+
+
+  <div class="plan-modal" id="planModal" aria-hidden="true">
+    <div class="plan-modal-card">
+      <div class="plan-modal-top">
+        <div class="plan-modal-title">План квартиры — увеличенный просмотр</div>
+        <button class="btn btn-light plan-close" id="closePlanModal" type="button" aria-label="Закрыть">✕</button>
+      </div>
+
+      <div class="plan-toolbar">
+        <button class="btn btn-light modal-plan-tool" data-tool="pen" type="button">✏️ Карандаш</button>
+        <button class="btn btn-light modal-plan-tool" data-tool="eraser" type="button">🩹 Ластик</button>
+        <button class="btn btn-light" id="clearModalPlan" type="button">Очистить</button>
+      </div>
+
+      <div class="plan-wrap" id="modalPlanWrap">
+        <img id="modalPlanImage" class="plan-img" src="IMG_7560.jpeg" alt="План квартиры крупно">
+        <canvas id="modalPlanBoard" class="plan-canvas"></canvas>
+      </div>
+    </div>
+  </div>
+
+<div class="help-modal" id="helpModal" aria-hidden="true">
+  <div class="help-card">
+    <div class="help-topbar">
+      <div class="help-title">Справочный материал</div>
+      <button class="btn btn-light help-close" id="closeHelpModal" type="button" aria-label="Закрыть">✕</button>
+    </div>
+    <iframe src="Справочный материал ОГЭ.pdf#view=FitH" class="help-frame" title="Справочный материал"></iframe>
+  </div>
+</div>
+
+
+<script>
+(function(){
+  function setupCanvas(canvas, options){
+    if(!canvas) return null;
+    const ctx = canvas.getContext('2d');
+    let drawing = false;
+    let lastX = 0;
+    let lastY = 0;
+    let mode = options.defaultTool || 'pen';
+    const color = options.color || '#c93f82';
+    const penWidth = options.penWidth || 3;
+    const eraserWidth = options.eraserWidth || 18;
+    const image = options.image || null;
+
+    function resize(){
+      const target = image || canvas;
+      const rect = target.getBoundingClientRect();
+      if(!rect.width || !rect.height) return;
+      const dpr = window.devicePixelRatio || 1;
+      const prev = canvas.toDataURL('image/png');
+      canvas.width = Math.max(1, Math.round(rect.width * dpr));
+      canvas.height = Math.max(1, Math.round(rect.height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.clearRect(0, 0, rect.width, rect.height);
+
+      if(prev && prev !== 'data:,'){
+        const img = new Image();
+        img.onload = function(){
+          ctx.drawImage(img, 0, 0, rect.width, rect.height);
+        };
+        img.src = prev;
+      }
+    }
+
+    function setTool(tool){
+      mode = tool;
+    }
+
+    function position(evt){
+      const rect = canvas.getBoundingClientRect();
+      return { x: evt.clientX - rect.left, y: evt.clientY - rect.top };
+    }
+
+    function start(evt){
+      drawing = true;
+      const p = position(evt);
+      lastX = p.x;
+      lastY = p.y;
+      evt.preventDefault();
+    }
+
+    function move(evt){
+      if(!drawing) return;
+      const p = position(evt);
+      if(mode === 'eraser'){
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.lineWidth = eraserWidth;
+      } else {
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.strokeStyle = color;
+        ctx.lineWidth = penWidth;
+      }
+      ctx.beginPath();
+      ctx.moveTo(lastX, lastY);
+      ctx.lineTo(p.x, p.y);
+      ctx.stroke();
+      lastX = p.x;
+      lastY = p.y;
+      evt.preventDefault();
+    }
+
+    function stop(){
+      drawing = false;
+    }
+
+    canvas.addEventListener('pointerdown', start);
+    canvas.addEventListener('pointermove', move);
+    canvas.addEventListener('pointerup', stop);
+    canvas.addEventListener('pointerleave', stop);
+    canvas.addEventListener('pointercancel', stop);
+    window.addEventListener('resize', resize);
+
+    if(image){
+      if(image.complete) resize();
+      else image.addEventListener('load', resize);
+    } else {
+      resize();
+    }
+
+    return {
+      clear: function(){
+        const rect = canvas.getBoundingClientRect();
+        ctx.clearRect(0, 0, rect.width || canvas.width, rect.height || canvas.height);
+      },
+      setTool: setTool,
+      resize: resize,
+      exportData: function(){
+        return canvas.toDataURL('image/png');
+      },
+      importData: function(data){
+        const rect = canvas.getBoundingClientRect();
+        ctx.clearRect(0, 0, rect.width || canvas.width, rect.height || canvas.height);
+        if(!data || data === 'data:,') return;
+        const img = new Image();
+        img.onload = function(){
+          ctx.drawImage(img, 0, 0, rect.width || canvas.width, rect.height || canvas.height);
+        };
+        img.src = data;
+      }
+    };
+  }
+
+  function setActiveInGroup(selector, activeButton){
+    document.querySelectorAll(selector).forEach(function(btn){
+      btn.classList.remove('active');
+    });
+    if(activeButton){
+      activeButton.classList.add('active');
+    }
+  }
+
+  const planImage = document.getElementById('planImage');
+  const planBoardCanvas = document.getElementById('planBoard');
+  const modalPlanImage = document.getElementById('modalPlanImage');
+  const modalPlanBoardCanvas = document.getElementById('modalPlanBoard');
+
+  const planBoard = setupCanvas(planBoardCanvas, {
+    image: planImage,
+    color: '#c93f82',
+    penWidth: 4,
+    eraserWidth: 26
+  });
+
+  const modalPlanBoard = setupCanvas(modalPlanBoardCanvas, {
+    image: modalPlanImage,
+    color: '#c93f82',
+    penWidth: 5,
+    eraserWidth: 30
+  });
+
+  let currentPlanTool = 'pen';
+
+  function setPlanTool(tool){
+    currentPlanTool = tool;
+    if(planBoard) planBoard.setTool(tool);
+    if(modalPlanBoard) modalPlanBoard.setTool(tool);
+  }
+
+  document.querySelectorAll('.plan-tool').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      setPlanTool(btn.dataset.tool);
+      setActiveInGroup('.plan-tool', btn);
+      setActiveInGroup('.modal-plan-tool', null);
+    });
+  });
+
+  document.querySelectorAll('.modal-plan-tool').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      setPlanTool(btn.dataset.tool);
+      setActiveInGroup('.modal-plan-tool', btn);
+      setActiveInGroup('.plan-tool', null);
+    });
+  });
+
+  const clearPlanBtn = document.getElementById('clearPlan');
+  if(clearPlanBtn){
+    clearPlanBtn.addEventListener('click', function(){
+      if(planBoard) planBoard.clear();
+      if(modalPlanBoard) modalPlanBoard.clear();
+    });
+  }
+
+  const clearModalPlanBtn = document.getElementById('clearModalPlan');
+  if(clearModalPlanBtn){
+    clearModalPlanBtn.addEventListener('click', function(){
+      if(planBoard) planBoard.clear();
+      if(modalPlanBoard) modalPlanBoard.clear();
+    });
+  }
+
+  const planModal = document.getElementById('planModal');
+  const openPlanModalBtn = document.getElementById('openPlanModal');
+  const closePlanModalBtn = document.getElementById('closePlanModal');
+
+  function openPlanModal(){
+    if(planModal){
+      planModal.classList.add('active');
+      planModal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+    setTimeout(function(){
+      if(modalPlanBoard){
+        modalPlanBoard.resize();
+        if(planBoard){
+          modalPlanBoard.importData(planBoard.exportData());
+        }
+      }
+    }, 60);
+  }
+
+  function closePlanModal(){
+    if(planBoard && modalPlanBoard){
+      planBoard.resize();
+      planBoard.importData(modalPlanBoard.exportData());
+    }
+    if(planModal){
+      planModal.classList.remove('active');
+      planModal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+  }
+
+  if(openPlanModalBtn){
+    openPlanModalBtn.addEventListener('click', openPlanModal);
+  }
+  if(closePlanModalBtn){
+    closePlanModalBtn.addEventListener('click', closePlanModal);
+  }
+  if(planModal){
+    planModal.addEventListener('click', function(evt){
+      if(evt.target === planModal) closePlanModal();
+    });
+  }
+
+  const openHelpModalBtn = document.getElementById('openHelpModal');
+  const closeHelpModalBtn = document.getElementById('closeHelpModal');
+
+  function getHelpModal(){
+    return document.getElementById('helpModal');
+  }
+
+  function openHelpModal(){
+    const helpModal = getHelpModal();
+    if(!helpModal) return;
+    helpModal.classList.add('active');
+    helpModal.setAttribute('aria-hidden', 'false');
+  }
+
+  function closeHelpModal(){
+    const helpModal = getHelpModal();
+    if(!helpModal) return;
+    helpModal.classList.remove('active');
+    helpModal.setAttribute('aria-hidden', 'true');
+  }
+
+  if(openHelpModalBtn){
+    openHelpModalBtn.addEventListener('click', openHelpModal);
+  }
+  if(closeHelpModalBtn){
+    closeHelpModalBtn.addEventListener('click', closeHelpModal);
+  }
+
+  const helpModalInit = getHelpModal();
+  if(helpModalInit){
+    helpModalInit.addEventListener('click', function(evt){
+      if(evt.target === helpModalInit) closeHelpModal();
+    });
+  }
+
+  window.addEventListener('keydown', function(evt){
+    if(evt.key === 'Escape'){
+      const helpModal = document.getElementById('helpModal');
+      if(planModal && planModal.classList.contains('active')) closePlanModal();
+      if(helpModal && helpModal.classList.contains('active')) closeHelpModal();
+    }
+  });
+
+  const boardMap = {};
+  document.querySelectorAll('.mini-canvas').forEach(function(canvas){
+    boardMap[canvas.id] = setupCanvas(canvas, {
+      color: '#c93f82',
+      penWidth: 3,
+      eraserWidth: 20
+    });
+  });
+
+  document.querySelectorAll('.tool-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      const id = btn.dataset.canvas;
+      if(boardMap[id]) boardMap[id].setTool(btn.dataset.tool);
+      setActiveInGroup('.tool-btn[data-canvas="' + id + '"]', btn);
+    });
+  });
+
+  document.querySelectorAll('.clear-board').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      const id = btn.dataset.canvas;
+      if(boardMap[id]) boardMap[id].clear();
+    });
+  });
+
+  const fullscreenBtn = document.getElementById('fullscreenBtn');
+  if(fullscreenBtn){
+    fullscreenBtn.addEventListener('click', function(){
+      if(!document.fullscreenElement){
+        if(document.documentElement.requestFullscreen){
+          document.documentElement.requestFullscreen();
+        }
+      } else if(document.exitFullscreen){
+        document.exitFullscreen();
+      }
+    });
+  }
+
+  setPlanTool('pen');
+})();
+function downloadPDF(){
+  window.print();
+}
+</script>
+
+
+</body>
+
+</html>
